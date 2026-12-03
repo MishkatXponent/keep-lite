@@ -21,13 +21,14 @@ A small-scale, fast, personal note-taking web application inspired by Google Kee
 ## Project Documentation
 
 - [`SRS.md`](./SRS.md) — Software Requirements Specification (features, data model, and scope)
+- [`planning.md`](./planning.md) — Phased implementation plan across 3 developers
 - [`AGENTS.md`](./AGENTS.md) — Architecture conventions and contributor/agent guidelines
 
 ## Getting Started
 
-> **Status:** Initial documentation and specification phase. Next.js scaffolding has not been initialized yet.
+> **Status:** Phase 0 complete — Base Next.js, TypeScript, Tailwind CSS, `shadcn/ui` primitives, and shared type/storage contracts are initialized. Feature implementation follows [`planning.md`](./planning.md).
 
-Once the Next.js app is initialized, local development will follow:
+Run the development server locally:
 
 ```bash
 npm install
