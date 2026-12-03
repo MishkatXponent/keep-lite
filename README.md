@@ -26,7 +26,7 @@ A small-scale, fast, personal note-taking web application inspired by Google Kee
 
 ## Getting Started
 
-> **Status:** Phase 0 complete — Base Next.js, TypeScript, Tailwind CSS, `shadcn/ui` primitives, and shared type/storage contracts are initialized. Feature implementation follows [`planning.md`](./planning.md).
+> **Status:** Dev 1's data layer is implemented. The page remains a placeholder until the app shell and note UI are integrated. See [`planning.md`](./planning.md) for the remaining team work.
 
 Run the development server locally:
 
@@ -36,3 +36,9 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to view the app.
+
+## Data Layer
+
+Client components can call `useNotes(filters)`, `useLabels()`, and `usePreferences()` from `src/hooks/`. Each returns a shared `actions` store for mutations. `useNotes` also returns `visibleNotes`, `hydrated`, and the current five-second `undoAction`; render its Undo button by calling `undoAction.undo()`. Search fields are defined by `SearchFilters` in `src/lib/note-operations.ts`. Call `useKeyboardShortcuts({ focusSearch, newNote, escape })` from the app shell. All persistence goes through `NotesRepository` in `src/lib/storage.ts`.
+
+Run `npx tsc --noEmit`, `npm run lint`, `npm test`, and `npm run build` before merging. On PowerShell with script execution disabled, use `npx.cmd` and `npm.cmd`.
