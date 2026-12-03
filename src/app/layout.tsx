@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: "A fast, personal note-taking web app inspired by Google Keep.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
