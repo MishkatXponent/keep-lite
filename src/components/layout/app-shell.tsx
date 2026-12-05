@@ -1,14 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { TrashBanner } from "@/components/feedback";
-import { UndoToast } from "@/components/feedback";
+import { TrashBanner, UndoToast } from "@/components/feedback";
 import { Header } from "@/components/layout/header";
 import { Sidebar } from "@/components/layout/sidebar";
 import { NotesContainer, QuickCapture } from "@/components/notes";
+import { SearchFilterPanel } from "@/components/search/search-filter-panel";
 import { useLabels } from "@/hooks/useLabels";
 import { useNotes } from "@/hooks/useNotes";
 import { usePreferences } from "@/hooks/usePreferences";
+import type { SearchFilters } from "@/lib/note-operations";
 import { cn } from "@/lib/utils";
 import type { ActiveView, Note, ThemePreference } from "@/types";
 
@@ -29,7 +30,7 @@ export function AppShell() {
   const [activeView, setActiveView] = React.useState<ActiveView>({
     type: "notes",
   });
-  const [searchQuery, setSearchQuery] = React.useState("");
+  const [searchFilters, setSearchFilters] = React.useState<SearchFilters>({});
   const [mobileSidebarOpen, setMobileSidebarOpen] = React.useState(false);
 
   const { preferences, actions: prefActions } = usePreferences();
@@ -39,9 +40,11 @@ export function AppShell() {
     hydrated,
     actions: noteActions,
   } = useNotes({
+    ...searchFilters,
     view: activeView,
-    query: searchQuery,
   });
+
+  const searchQuery = searchFilters.query ?? "";
 
   const activeLabelName =
     activeView.type === "label"
@@ -115,7 +118,9 @@ export function AppShell() {
         onMenuClick={handleMenuClick}
         onToggleViewMode={handleToggleViewMode}
         onThemeChange={handleThemeChange}
-        onSearchChange={setSearchQuery}
+        onSearchChange={(query) =>
+          setSearchFilters((prev) => ({ ...prev, query }))
+        }
       />
 
       <div className="flex flex-1">
@@ -145,6 +150,15 @@ export function AppShell() {
                   <QuickCapture
                     onCreateNote={(draft) => noteActions.addNote(draft)}
                     defaultLabelIds={defaultCaptureLabelIds}
+                  />
+                )}
+
+                {activeView.type !== "trash" && (
+                  <SearchFilterPanel
+                    filters={searchFilters}
+                    labels={labels}
+                    onFiltersChange={setSearchFilters}
+                    className="mb-6"
                   />
                 )}
 
