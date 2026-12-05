@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { TrashBanner } from "@/components/feedback";
+import { UndoToast } from "@/components/feedback";
 import { Header } from "@/components/layout/header";
 import { Sidebar } from "@/components/layout/sidebar";
 import { NotesContainer, QuickCapture } from "@/components/notes";
@@ -174,6 +175,8 @@ export function AppShell() {
           </div>
         </main>
       </div>
+
+      <UndoToast />
     </div>
   );
 }
